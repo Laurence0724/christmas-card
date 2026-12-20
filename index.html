@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
+<title>Merry Christmas!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <audio id="bgm-frog" loop preload="none"></audio>
+  <audio id="bgm-spiral" loop preload="none"></audio>
+  <audio id="bgm-cover" loop preload="none"></audio>
+  <audio id="bgm-quiz" loop preload="none"></audio>
+  <audio id="bgm-end" loop preload="none"></audio>
+  <audio id="sfx-envelope" preload="none"></audio>
+  <audio id="sfx-firework" preload="none"></audio>
+  <button id="audio-toggle" class="audio-toggle" title="音乐开关">🔊</button>
+  <!-- ========== 第一页：奶蛙圣诞树（物理晃动 + 绕轴旋转） ========== -->
+  <section id="page-frog" class="page active">
+    <canvas id="frog-canvas"></canvas>
+    <div class="frog-hint">拖动或滑动晃一晃奶蛙树</div>
+    <button id="frog-next-btn" class="frog-next-btn">别搞 正式一点</button>
+  </section>
+  <!-- ========== 第二页：星光螺旋圣诞树 ========== -->
+  <section id="page-spiral" class="page">
+    <canvas id="spiral-canvas"></canvas>
+    <div class="spiral-caption">Merry Christmas</div>
+    <div class="spiral-actions">
+      <button id="spiral-accept-btn" class="spiral-btn primary">接受鹅少的参与邀请</button>
+      <button id="spiral-reject-btn" class="spiral-btn ghost">狠心拒绝鹅少</button>
+    </div>
+    <!-- 拒绝弹窗 -->
+    <div class="modal" id="reject-modal">
+      <div class="modal-inner reject-inner">
+        <div class="modal-title">真的狠心拒绝鹅少吗？</div>
+        <div class="meme-slot" id="meme-slot">
+          <div class="img-placeholder">[ 在此插入表情包图片 ]</div>
+        </div>
+        <button id="force-accept-btn" class="modal-btn">不允许 立马去参加</button>
+      </div>
+    </div>
+  </section>
+  <!-- ========== 第三页：原封面（云海 + 湖心城堡 + 宇航员） ========== -->
+  <section id="page-cover" class="page">
+    <canvas id="cloud-canvas"></canvas>
+    <h1 class="gold-title">
+      <span class="title-ornament">✦</span>
+      <span class="title-script">Merry Christmas!</span>
+      <span class="title-ornament">✦</span>
+    </h1>
+    <div class="star-field">
+      <div class="star" data-index="0" style="left:18%;top:31%"></div>
+      <div class="star" data-index="1" style="left:42%;top:24%"></div>
+      <div class="star" data-index="2" style="left:64%;top:29%"></div>
+      <div class="star" data-index="3" style="left:81%;top:43%"></div>
+    </div>
+    <div class="star-text" id="star-text"></div>
+    <!-- 湖心城堡 -->
+    <div class="castle-silhouette">
+      <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax meet" class="castle-svg">
+        <defs>
+          <linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0e1a32"/>
+            <stop offset="100%" stop-color="#040711"/>
+          </linearGradient>
+          <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b4a66"/>
+            <stop offset="100%" stop-color="#1a2336"/>
+          </linearGradient>
+          <linearGradient id="stoneLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a5b7a"/>
+            <stop offset="100%" stop-color="#232e46"/>
+          </linearGradient>
+          <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#26334f"/>
+            <stop offset="100%" stop-color="#0d1526"/>
+          </linearGradient>
+          <linearGradient id="bridgeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3d4964"/>
+            <stop offset="100%" stop-color="#1e273a"/>
+          </linearGradient>
+          <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd27a" stop-opacity=".55"/>
+            <stop offset="55%" stop-color="#ff9f3a" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#ff9f3a" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softGlow"><feGaussianBlur stdDeviation="7"/></filter>
+          <filter id="blurReflect"><feGaussianBlur stdDeviation="2.6"/></filter>
+        </defs>
+        <path d="M0,322 L0,286 Q28,270 54,292 L82,262 L110,296 L140,270 L170,300
+                 L205,268 L240,300 L278,276 L315,304 L352,274 L390,302 L430,278
+                 L470,306 L512,282 L555,308 L600,284 L645,308 L690,280 L735,306
+                 L780,276 L825,302 L868,272 L910,300 L950,270 L990,298 L1030,274
+                 L1070,302 L1110,280 L1150,304 L1180,286 L1200,322 Z" fill="#08101f"/>
+        <rect x="0" y="312" width="1200" height="148" fill="url(#lakeGrad)"/>
+        <g stroke="#1b2c4a" stroke-width="1.2" opacity=".55">
+          <line x1="40" y1="352" x2="260" y2="352"/><line x1="320" y1="366" x2="620" y2="366"/>
+          <line x1="680" y1="356" x2="980" y2="356"/><line x1="200" y1="392" x2="520" y2="392"/>
+          <line x1="590" y1="404" x2="900" y2="404"/><line x1="70" y1="424" x2="360" y2="424"/>
+          <line x1="760" y1="430" x2="1120" y2="430"/>
+        </g>
+        <g class="castle-body">
+          <ellipse cx="600" cy="344" rx="590" ry="35" fill="#0b1220"/>
+          <ellipse cx="600" cy="337" rx="560" ry="27" fill="#121a2c"/>
+          <ellipse cx="600" cy="333" rx="520" ry="20" fill="#172238"/>
+          <rect x="0" y="274" width="1200" height="68" fill="url(#stoneGrad)"/>
+          <g fill="#2d3a55">
+            <rect x="6" y="262" width="15" height="14"/><rect x="32" y="262" width="15" height="14"/>
+            <rect x="58" y="262" width="15" height="14"/><rect x="84" y="262" width="15" height="14"/>
+            <rect x="110" y="262" width="15" height="14"/><rect x="136" y="262" width="15" height="14"/>
+            <rect x="162" y="262" width="15" height="14"/><rect x="188" y="262" width="15" height="14"/>
+            <rect x="232" y="262" width="15" height="14"/><rect x="258" y="262" width="15" height="14"/>
+            <rect x="284" y="262" width="15" height="14"/><rect x="310" y="262" width="15" height="14"/>
+            <rect x="336" y="262" width="15" height="14"/><rect x="362" y="262" width="15" height="14"/>
+            <rect x="388" y="262" width="15" height="14"/><rect x="414" y="262" width="15" height="14"/>
+            <rect x="440" y="262" width="15" height="14"/><rect x="466" y="262" width="15" height="14"/>
+            <rect x="492" y="262" width="15" height="14"/><rect x="704" y="262" width="15" height="14"/>
+            <rect x="730" y="262" width="15" height="14"/><rect x="756" y="262" width="15" height="14"/>
+            <rect x="782" y="262" width="15" height="14"/><rect x="808" y="262" width="15" height="14"/>
+            <rect x="834" y="262" width="15" height="14"/><rect x="860" y="262" width="15" height="14"/>
+            <rect x="886" y="262" width="15" height="14"/><rect x="912" y="262" width="15" height="14"/>
+            <rect x="938" y="262" width="15" height="14"/><rect x="964" y="262" width="15" height="14"/>
+            <rect x="1000" y="262" width="15" height="14"/><rect x="1026" y="262" width="15" height="14"/>
+            <rect x="1052" y="262" width="15" height="14"/><rect x="1078" y="262" width="15" height="14"/>
+            <rect x="1104" y="262" width="15" height="14"/><rect x="1130" y="262" width="15" height="14"/>
+            <rect x="1156" y="262" width="15" height="14"/><rect x="1182" y="262" width="15" height="14"/>
+          </g>
+          <g stroke="#1b253c" stroke-width="1.4" opacity=".75">
+            <path d="M0,290 H1200 M0,306 H1200 M0,322 H1200"/>
+            <path d="M270,274 V342 M330,274 V342 M390,274 V342 M450,274 V342 M510,274 V342 M690,274 V342 M750,274 V342 M810,274 V342 M870,274 V342 M930,274 V342"/>
+          </g>
+          <rect x="40" y="208" width="96" height="138" fill="url(#stoneLight)"/>
+          <rect x="32" y="198" width="112" height="14" fill="#34425c"/>
+          <rect x="32" y="184" width="112" height="16" fill="#26334d"/>
+          <polygon points="32,184 88,130 144,184" fill="url(#roofGrad)"/>
+          <rect x="1064" y="210" width="96" height="136" fill="url(#stoneLight)"/>
+          <rect x="1056" y="200" width="112" height="14" fill="#34425c"/>
+          <rect x="1056" y="186" width="112" height="16" fill="#26334d"/>
+          <polygon points="1056,186 1112,134 1168,186" fill="url(#roofGrad)"/>
+          <rect x="318" y="158" width="72" height="188" fill="url(#stoneGrad)"/>
+          <polygon points="308,158 354,104 400,158" fill="url(#roofGrad)"/>
+          <rect x="800" y="154" width="74" height="192" fill="url(#stoneGrad)"/>
+          <polygon points="790,154 837,100 884,154" fill="url(#roofGrad)"/>
+          <rect x="498" y="144" width="204" height="202" fill="url(#stoneLight)"/>
+          <rect x="484" y="150" width="42" height="196" fill="url(#stoneGrad)"/>
+          <rect x="674" y="150" width="42" height="196" fill="url(#stoneGrad)"/>
+          <rect x="530" y="86" width="140" height="94" fill="url(#stoneGrad)"/>
+          <polygon points="526,86 565,34 605,86" fill="url(#roofGrad)"/>
+          <polygon points="595,86 635,38 674,86" fill="url(#roofGrad)"/>
+          <polygon points="463,150 505,102 547,150" fill="url(#roofGrad)"/>
+          <polygon points="653,150 695,102 737,150" fill="url(#roofGrad)"/>
+          <path d="M548,344 L548,294 Q600,250 652,294 L652,344 Z" fill="#0a101c"/>
+          <path d="M558,344 L558,296 Q600,260 642,296 L642,344 Z" fill="#111a2c"/>
+          <polygon points="62,432 478,356 516,366 104,452" fill="url(#bridgeGrad)"/>
+          <polygon points="62,432 478,356 480,348 66,422" fill="#3b465e"/>
+        </g>
+        <g class="castle-windows">
+          <rect x="70" y="224" width="7" height="12"/><rect x="90" y="224" width="7" height="12"/>
+          <rect x="1094" y="226" width="7" height="12"/><rect x="1114" y="226" width="7" height="12"/>
+          <rect x="520" y="170" width="7" height="13"/><rect x="546" y="170" width="7" height="13"/>
+          <rect x="572" y="170" width="7" height="13"/><rect x="620" y="170" width="7" height="13"/>
+          <rect x="646" y="170" width="7" height="13"/><rect x="672" y="170" width="7" height="13"/>
+          <rect x="520" y="206" width="7" height="13"/><rect x="546" y="206" width="7" height="13"/>
+          <rect x="572" y="206" width="7" height="13"/><rect x="620" y="206" width="7" height="13"/>
+          <rect x="646" y="206" width="7" height="13"/><rect x="672" y="206" width="7" height="13"/>
+          <rect x="548" y="104" width="7" height="12"/><rect x="574" y="104" width="7" height="12"/>
+          <rect x="620" y="104" width="7" height="12"/><rect x="646" y="104" width="7" height="12"/>
+        </g>
+        <g class="castle-lights">
+          <circle cx="128" cy="388" r="3.4"/><circle cx="228" cy="374" r="3.4"/>
+          <circle cx="328" cy="360" r="3.4"/><circle cx="428" cy="346" r="3.4"/>
+          <circle cx="88" cy="130" r="3.2"/><circle cx="354" cy="104" r="3.2"/>
+          <circle cx="837" cy="100" r="3.2"/><circle cx="1112" cy="134" r="3.2"/>
+        </g>
+        <g class="castle-glow" filter="url(#softGlow)">
+          <ellipse cx="610" cy="250" rx="300" ry="150" fill="url(#warmGlow)"/>
+          <ellipse cx="88" cy="278" rx="130" ry="100" fill="url(#warmGlow)"/>
+          <ellipse cx="1112" cy="280" rx="130" ry="100" fill="url(#warmGlow)"/>
+        </g>
+        <g class="castle-reflections" filter="url(#blurReflect)">
+          <rect x="552" y="348" width="96" height="96" fill="#ffb85a" opacity=".22"/>
+          <rect x="566" y="356" width="16" height="80" fill="#ffd27a" opacity=".28"/>
+          <rect x="600" y="356" width="12" height="90" fill="#ffd27a" opacity=".22"/>
+          <rect x="630" y="354" width="14" height="86" fill="#ffd27a" opacity=".24"/>
+        </g>
+      </svg>
+    </div>
+    <!-- 宇航员（参考图：太空漫步 EVA 宇航服） -->
+    <div class="astronaut" id="astronaut">
+      <svg viewBox="0 0 220 240" class="astronaut-svg">
+        <defs>
+          <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#e8ecf4"/>
+            <stop offset="100%" stop-color="#b6c1d8"/>
+          </linearGradient>
+          <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3a2418"/>
+            <stop offset="45%" stop-color="#7a4a1e"/>
+            <stop offset="75%" stop-color="#2a1a12"/>
+            <stop offset="100%" stop-color="#120c08"/>
+          </linearGradient>
+          <radialGradient id="helmetGlow" cx="35%" cy="28%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".8"/>
+            <stop offset="45%" stop-color="#bcd0ff" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#2b3558" stop-opacity=".5"/>
+          </radialGradient>
+        </defs>
+        <!-- 背包 -->
+        <rect x="146" y="104" width="34" height="80" rx="10" fill="#d5dcea" stroke="#8e9cc0" stroke-width="2.2"/>
+        <rect x="152" y="114" width="22" height="10" rx="3" fill="#a9b6d4"/>
+        <rect x="152" y="130" width="22" height="10" rx="3" fill="#a9b6d4"/>
+        <rect x="152" y="146" width="22" height="10" rx="3" fill="#a9b6d4"/>
+        <!-- 宇航服身体 -->
+        <rect x="62" y="116" width="100" height="92" rx="26" fill="url(#suitGrad)" stroke="#8e9cc0" stroke-width="2.5"/>
+        <!-- 腰部褶皱 -->
+        <g stroke="#c3cde2" stroke-width="2" fill="none" opacity=".8">
+          <path d="M70,150 H154"/><path d="M70,164 H154"/><path d="M72,178 H152"/>
+        </g>
+        <!-- 胸口控制盒 -->
+        <rect x="78" y="132" width="58" height="34" rx="8" fill="#f2f4fa" stroke="#8e9cc0" stroke-width="2"/>
+        <rect x="88" y="140" width="16" height="10" rx="2" fill="#5b6e9c"/>
+        <polygon points="88,156 94,150 100,156 94,162" fill="#e85d75"/>
+        <circle cx="118" cy="149" r="6" fill="#3b4668"/>
+        <circle cx="118" cy="149" r="3" fill="#c8d6ff"/>
+        <!-- 胸前系带 -->
+        <path d="M74,126 Q104,140 134,126" stroke="#7f96c8" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- 双腿 -->
+        <g class="suit-legs">
+          <path d="M78,200 L74,224 Q86,230 96,224 L98,200 Z" fill="url(#suitGrad)" stroke="#8e9cc0" stroke-width="2.2"/>
+          <path d="M122,200 L124,224 Q136,230 146,224 L142,200 Z" fill="url(#suitGrad)" stroke="#8e9cc0" stroke-width="2.2"/>
+          <!-- 橙色绑带 -->
+          <rect x="74" y="210" width="24" height="6" fill="#e07a3a"/>
+          <rect x="122" y="210" width="24" height="6" fill="#e07a3a"/>
+        </g>
+        <!-- 软管（生命维持线） -->
+        <path d="M20,168 C36,140 58,150 70,178 C80,200 64,214 98,212 C132,210 142,192 164,196"
+              stroke="#7f96e8" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M20,168 C36,140 58,150 70,178 C80,200 64,214 98,212 C132,210 142,192 164,196"
+              stroke="#b8c6ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="10 8"/>
+        <!-- 右臂：向前伸出邀请 -->
+        <g class="invite-arm">
+          <path d="M150,150 C176,138 194,132 208,120 C216,114 212,104 202,108 C184,116 164,124 144,134 Z"
+                fill="url(#suitGrad)" stroke="#8e9cc0" stroke-width="2.2"/>
+          <circle cx="210" cy="110" r="11" fill="#ffffff" stroke="#8e9cc0" stroke-width="2"/>
+          <path d="M205,106 L215,114 M215,106 L205,114" stroke="#c3cde2" stroke-width="1.6"/>
+        </g>
+        <!-- 左臂：扶着系绳 -->
+        <path d="M54,154 C36,156 24,166 20,176 C16,186 26,190 34,182 C44,172 54,170 66,168 Z"
+              fill="url(#suitGrad)" stroke="#8e9cc0" stroke-width="2.2"/>
+        <circle cx="22" cy="180" r="10" fill="#ffffff" stroke="#8e9cc0" stroke-width="2"/>
+        <!-- 头盔外壳 -->
+        <circle cx="112" cy="78" r="56" fill="#e9edf8" stroke="#8e9cc0" stroke-width="3"/>
+        <circle cx="112" cy="78" r="48" fill="#1d2440"/>
+        <!-- 侧耳装置 -->
+        <rect x="50" y="62" width="16" height="24" rx="5" fill="#d4dcf0" stroke="#8e9cc0" stroke-width="2"/>
+        <circle cx="58" cy="74" r="4" fill="#b9c6e8"/>
+        <rect x="158" y="62" width="16" height="24" rx="5" fill="#d4dcf0" stroke="#8e9cc0" stroke-width="2"/>
+        <circle cx="166" cy="74" r="4" fill="#b9c6e8"/>
+        <!-- 深棕反光面罩（不露脸） -->
+        <ellipse cx="112" cy="80" rx="36" ry="32" fill="url(#visorGrad)"/>
+        <ellipse cx="102" cy="68" rx="12" ry="7" fill="#ffffff" opacity=".28" transform="rotate(-20 102 68)"/>
+        <ellipse cx="126" cy="90" rx="16" ry="5" fill="#ffd9a0" opacity=".18"/>
+        <!-- 玻璃罩高光 -->
+        <circle cx="112" cy="78" r="48" fill="url(#helmetGlow)"/>
+        <path d="M74,60 Q92,36 124,40" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+        <path d="M146,102 Q154,86 150,70" stroke="#d8e6ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".65"/>
+      </svg>
+    </div>
+    <button id="go-btn" class="go-btn hidden">跟她走！</button>
+    <div class="disney-line" id="disney-line">我曾一度沉溺于迪士尼构建的世界——越长大、越难以长大</div>
+  </section>
+  <!-- ========== 第四页：像素小屋闯关 ========== -->
+  <section id="page-quiz" class="page">
+    <div class="pixel-scene">
+      <canvas id="scene-canvas"></canvas>
+    </div>
+    <div class="goose" id="goose">
+      <svg viewBox="0 0 20 20" class="pixel-goose" shape-rendering="crispEdges">
+        <rect x="6" y="17" width="2" height="2" fill="#ff9f1c"/>
+        <rect x="11" y="17" width="2" height="2" fill="#ff9f1c"/>
+        <rect x="4" y="10" width="10" height="7" fill="#f7f7fb"/>
+        <rect x="5" y="9" width="7" height="2" fill="#ffffff"/>
+        <rect x="12" y="11" width="3" height="2" fill="#e6e6f0"/>
+        <rect x="6" y="12" width="4" height="3" fill="#e2e2ee"/>
+        <rect x="8" y="4" width="3" height="7" fill="#ffffff"/>
+        <rect x="9" y="3" width="3" height="3" fill="#ffffff"/>
+        <rect x="12" y="4" width="3" height="1" fill="#ff9f1c"/>
+        <rect x="12" y="5" width="2" height="1" fill="#ff9f1c"/>
+        <rect x="10" y="4" width="1" height="1" fill="#1a1a1a"/>
+        <rect x="8" y="8" width="5" height="1" fill="#e63946"/>
+        <rect x="12" y="9" width="1" height="2" fill="#e63946"/>
+        <rect x="8" y="2" width="3" height="1" fill="#ffffff"/>
+        <rect x="9" y="1" width="2" height="1" fill="#e63946"/>
+        <rect x="11" y="2" width="1" height="1" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="dialog-area" id="dialog-area">
+      <div class="options" id="options"></div>
+      <div class="dialog-box" id="dialog-box">
+        <div class="dialog-speaker" id="dialog-speaker">鹅少</div>
+        <div class="dialog-text" id="dialog-text"></div>
+        <div class="dialog-next" id="dialog-next">▼</div>
+      </div>
+    </div>
+    <!-- 填名字 + 信件弹框 -->
+    <div class="modal" id="card-modal">
+      <div class="card-letter">
+        <div class="card-header">🎄 圣诞快乐 🎄</div>
+        <div id="name-step">
+          <div class="letter-prompt">输入你的名字，拆开鹅少写给你的信：</div>
+          <div class="card-name-row">
+            <input id="card-name" type="text" placeholder="输入名字" maxlength="20">
+            <button id="card-open-btn" class="modal-btn small">拆开信件</button>
+          </div>
+        </div>
+        <div id="letter-step" style="display:none">
+          <div class="letter-to">亲爱的 <span id="letter-to-name"></span>：</div>
+          <div class="card-content">
+            <div class="card-text" id="letter-content"></div>
+          </div>
+          <button id="card-close" class="card-bye-btn">鹅少拜拜啦</button>
+        </div>
+      </div>
+    </div>
+    <!-- 留言弹框 -->
+    <div class="modal" id="message-modal">
+      <div class="modal-inner pixel-modal">
+        <div class="modal-title">给鹅少留言</div>
+        <div id="message-form">
+          <textarea id="message-input" placeholder="想说的话……" maxlength="200"></textarea>
+          <input id="signature-input" type="text" placeholder="署名" maxlength="20">
+          <button id="message-submit" class="modal-btn">提交</button>
+        </div>
+        <div id="message-done" style="display:none">
+          <p class="message-done-text">留言已收到啦～</p>
+          <div class="message-actions">
+            <button id="message-again" class="modal-btn small">再写一封</button>
+            <button id="message-continue" class="modal-btn">继续</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========== 第五页：结尾页 ========== -->
+  <section id="page-end" class="page">
+    <canvas id="firework-canvas"></canvas>
+    <div class="end-content">
+      <div class="end-title">Merry Christmas!</div>
+      <div class="end-sub">希望能陪伴你每一年！</div>
+    </div>
+    <button id="firework-btn" class="firework-btn" title="点燃烟花">
+      <span class="fw-icon">🔥</span>
+      <span class="fw-text">点击燃放烟花</span>
+    </button>
+  </section>
+  <div id="flash" class="flash"></div>
+  <div id="blackout" class="blackout"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
