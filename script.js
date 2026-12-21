@@ -2,7 +2,7 @@
  * 配置区
  * ========================================================= */
 const CONFIG = {
-  music: { frog: 'music/小猫学长 _ 难拉罐罐 - 奶蛙全家福 (奶蛙之歌钢琴弹唱版).ogg', spiral: 'music/陈致逸 _ HOYO-MiX - Moonlike Smile 皎洁的笑颜.ogg', cover: 'music/HOYO-MiX - 别夜寻月 Catching the Glow.ogg', quiz: 'music/HOYO-MiX - 将世事高枕 The World at Bay Beyond the Pillow.ogg', end: '' },
+  music: { frog: 'music/小猫学长 _ 难拉罐罐 - 奶蛙全家福 (奶蛙之歌钢琴弹唱版).ogg', spiral: 'music/陈致逸 _ HOYO-MiX - Moonlike Smile 皎洁的笑颜.ogg', cover: 'music/HOYO-MiX - 别夜寻月 Catching the Glow.ogg', quiz: 'music/HOYO-MiX - 将世事高枕 The World at Bay Beyond the Pillow.ogg', end: 'music/HOYO-MiX - 银花玉鉴逐人来 Where Tender Night Embraceth Thee.ogg' },
   sfx: { envelope: '', firework: '' },
   images: {
     meme: 'photo/8f495a73718e71d2bd55abdee046006f.jpg'
