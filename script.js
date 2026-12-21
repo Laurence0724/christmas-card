@@ -7,7 +7,7 @@ const CONFIG = {
   images: {
     meme: 'photo/8f495a73718e71d2bd55abdee046006f.jpg'
   },
-  supabase: { url: 'https://spjbnuoouvmcfozlfqlp.supabase.co', anonKey: 'sb_publishable_L7s8TpVb9cH2wfOC1_28cg_NMB6Lln-', table: 'wishes' }
+  supabase: { url: 'https://spjbnuoouvmcfozlfqlp.supabase.co/rest/v1/', anonKey: 'sb_publishable_L7s8TpVb9cH2wfOC1_28cg_NMB6Lln-', table: 'wishes' }
 };
 /* =========================================================
  * 信件配置：1-10 个名字位置 + 最后一封默认信
