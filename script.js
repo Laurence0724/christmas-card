@@ -7,7 +7,7 @@ const CONFIG = {
   images: {
     meme: 'photo/8f495a73718e71d2bd55abdee046006f.jpg'
   },
-  supabase: { url: 'https://spjbnuoouvmcfozlfqlp.supabase.co/rest/v1/wishes', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNwamJudW9vdXZtY2ZvemxmcWxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3Nzk4MjMsImV4cCI6MjExMzM1NTgyM30.0ddiK7B7LPHqaBsUlVek-p9hJE4PoADpxFsbZ9uxFYo', table: 'wishes' }
+  supabase: { url: 'https://spjbnuoouvmcfozlfqlp.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNwamJudW9vdXZtY2ZvemxmcWxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3Nzk4MjMsImV4cCI6MjExMzM1NTgyM30.0ddiK7B7LPHqaBsUlVek-p9hJE4PoADpxFsbZ9uxFYo', table: 'wishes' }
 };
 /* =========================================================
  * 信件配置：1-10 个名字位置 + 最后一封默认信
