@@ -1507,20 +1507,37 @@ messageContinue.addEventListener('click', ()=>{
 });
 async function submitMessage(message, signature) {
   try {
-    const list=JSON.parse(localStorage.getItem('goose_wishes')||'[]');
-    list.push({message,signature,time:new Date().toISOString()});
-    localStorage.setItem('goose_wishes',JSON.stringify(list));
-  } catch(e) {}
-  const {url,anonKey,table}=CONFIG.supabase;
+    const list = JSON.parse(localStorage.getItem('goose_wishes') || '[]');
+    list.push({ message, signature, time: new Date().toISOString() });
+    localStorage.setItem('goose_wishes', JSON.stringify(list));
+  } catch (e) {}
+
+  const { url, anonKey, table } = CONFIG.supabase;
   if (!url || !anonKey) return true;
+
+  const endpoint = `${url.replace(/\/$/, '')}/rest/v1/${table}`;
+  console.log('POST URL:', endpoint);
+
   try {
-    const endpoint=`${url.replace(/\/$/,'')}/rest/v1/${table}`;
-    await fetch(endpoint,{
-      method:'POST',
-      headers:{'Content-Type':'application/json',apikey:anonKey,Authorization:`Bearer ${anonKey}`,Prefer:'return:minimal'},
-      body:JSON.stringify({message,signature})
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': anonKey,
+        'Authorization': `Bearer ${anonKey}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ message, signature })
     });
-  } catch(e) { console.warn('Supabase 提交失败，已保存本地',e); }
+
+    console.log('Supabase status:', res.status);
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error('Supabase 返回内容:', errText);
+    }
+  } catch (e) {
+    console.warn('Supabase 提交失败，已保存本地', e);
+  }
   return true;
 }
 /* ========== 信件匹配 ========== */
